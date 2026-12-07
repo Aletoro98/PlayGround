@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#102b38">
+  <title>Giovo and the Sunlit Coast</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Giovo's adventure"><span class="brand-mark">☼</span><span>GIovo's<br><b>SUMMER QUEST</b></span></a>
+      <div class="top-location"><span class="live-dot"></span><span id="locationLabel">PIAZZA DEL SOLE</span><small>PARTANNA MONDELLO · SICILIA</small></div>
+      <div class="top-actions"><button id="soundButton" class="icon-button" aria-label="Toggle music">♫</button><button id="menuButton" class="menu-button">☰ <span>MENU</span></button></div>
+    </header>
+    <section class="game-layout">
+      <div class="screen-column">
+        <div class="screen-frame">
+          <div class="screen-topline"><span><i class="sun-icon">☀</i> SUMMER · DAY 01</span><span id="zoneLabel">VILLAGE SQUARE</span><span class="signal">● ● ●</span></div>
+          <div class="canvas-wrap">
+            <canvas id="game" width="480" height="270" aria-label="Top-down pixel art game. Use arrow keys or touch controls to explore."></canvas>
+            <div id="dialogue" class="dialogue hidden" aria-live="polite"><div class="dialogue-speaker" id="speaker">GIU’</div><div id="dialogueText"></div><button id="dialogueNext" class="dialogue-next" aria-label="Continue dialogue">▼</button></div>
+            <div id="battleLayer" class="battle-layer hidden"></div>
+            <div id="menuLayer" class="menu-layer hidden"></div>
+            <div id="toast" class="toast hidden"></div>
+          </div>
+          <div class="screen-footer"><span><span class="keycap">↑↓←→</span> MOVE</span><span><span class="keycap">A</span> TALK / CONFIRM</span><span><span class="keycap">B</span> BACK / RUN</span><span class="battery"><i></i><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="touch-controls" aria-label="Touch controls">
+          <div class="dpad"><button class="dpad-up" data-dir="up" aria-label="Move up">▲</button><button class="dpad-left" data-dir="left" aria-label="Move left">◀</button><button class="dpad-center" aria-hidden="true">✦</button><button class="dpad-right" data-dir="right" aria-label="Move right">▶</button><button class="dpad-down" data-dir="down" aria-label="Move down">▼</button></div>
+          <div class="action-pad"><button id="touchB" class="touch-b" aria-label="Back or run">B</button><button id="touchA" class="touch-a" aria-label="Interact or confirm">A</button></div>
+        </div>
+      </div>
+      <aside class="side-panel">
+        <div class="panel-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h1>Chasing the<br>summer sun<span>.</span></h1></div><div class="sun-stamp">☀</div></div>
+        <div class="trainer-card"><div class="portrait"><span class="portrait-sun"></span><span class="portrait-hair"></span><span class="portrait-glasses">▰ ▰</span><span class="portrait-beard"></span><span class="portrait-shirt"></span></div><div class="trainer-info"><b>GIOVO</b><span>Local explorer · Lv. 04</span><small><i></i> Ready for an adventure</small></div><div class="trainer-badge">PM<br>✦</div></div>
+        <div class="quest-card"><div class="section-label">THE BIG THREE <span>0 / 3</span></div><div class="boss-list" id="bossList"></div><p class="quest-note">Earn all three badges to claim the title of <b>Champion of Partanna Mondello.</b></p></div>
+        <div class="party-card"><div class="section-label">YOUR CREW <button id="partyOpen">VIEW PARTY ↗</button></div><div id="partyPreview" class="party-preview"></div></div>
+        <div class="tip-card"><span class="tip-icon">✦</span><div><b>Local tip</b><p id="tipText">Look for the little shop tucked into the sunny alley. Totò knows everyone.</p></div></div>
+        <div class="footer-note">A LITTLE SICILIAN ADVENTURE <span>✿</span> MADE WITH SUNSHINE</div>
+      </aside>
+    </section>
+    <div class="mobile-hint">Explore with the pad · Tap <b>A</b> to talk</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
